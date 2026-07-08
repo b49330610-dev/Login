@@ -22,7 +22,7 @@ def save_users(users):
     with open(USERS_FILE, 'w', encoding='utf-8') as f:
         json.dump(users, f, indent=2, ensure_ascii=False)
 
-# ============ HTML TEMPLATE ============
+# ============ HTML TEMPLATE (FIXED) ============
 LOGIN_PAGE = """
 <!DOCTYPE html>
 <html>
@@ -48,89 +48,82 @@ LOGIN_PAGE = """
             overflow: hidden;
         }
 
-        /* Background Image with Shine */
+        /* Background Image - NO ZOOM */
         body::before {
             content: '';
             position: fixed;
-            top: -50%;
-            left: -50%;
-            width: 200%;
-            height: 200%;
-            background: url('https://i.ibb.co/cS22MbDN/photo-AQADe-Q5r-G5-DSe-FZy.jpg') no-repeat center center/cover;
-            opacity: 0.25;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://i.ibb.co/cS22MbDN/photo-AQADe-Q5r-G5-DSe-FZy.jpg') no-repeat center center;
+            background-size: cover;
+            opacity: 0.2;
             z-index: 0;
-            animation: shine 8s ease-in-out infinite;
-        }
-
-        @keyframes shine {
-            0%, 100% { transform: scale(1) rotate(0deg); }
-            50% { transform: scale(1.05) rotate(1deg); }
         }
 
         .login-container {
             position: relative;
             z-index: 1;
             background: rgba(10, 10, 20, 0.85);
-            padding: 50px 40px;
+            padding: 45px 40px 35px;
             border-radius: 25px;
-            border: 1px solid rgba(108, 59, 255, 0.3);
-            max-width: 420px;
+            border: 1px solid rgba(108, 59, 255, 0.25);
+            max-width: 400px;
             width: 90%;
             text-align: center;
-            backdrop-filter: blur(15px);
-            box-shadow: 0 0 80px rgba(108, 59, 255, 0.15);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 0 60px rgba(108, 59, 255, 0.08);
         }
 
-        /* Logo */
+        /* Logo - BADA AUR SAHI SIZE */
         .logo {
-            width: 100px;
-            height: 100px;
+            width: 130px;
+            height: 130px;
             margin: 0 auto 15px;
             display: block;
             border-radius: 50%;
-            border: 2px solid rgba(108, 59, 255, 0.4);
-            padding: 5px;
+            border: 2px solid rgba(108, 59, 255, 0.3);
+            padding: 6px;
             object-fit: cover;
         }
 
         .title {
-            font-size: 28px;
-            font-weight: 800;
-            background: linear-gradient(135deg, #6c3bff, #a855f7);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            letter-spacing: 2px;
-            margin-bottom: 5px;
+            font-size: 26px;
+            font-weight: 700;
+            color: #6c3bff;
+            letter-spacing: 3px;
+            margin-bottom: 4px;
         }
 
         .subtitle {
-            color: #888;
-            font-size: 14px;
+            color: #666;
+            font-size: 13px;
+            letter-spacing: 2px;
             margin-bottom: 25px;
-            letter-spacing: 1px;
         }
 
         .input-group {
-            margin-bottom: 15px;
+            margin-bottom: 14px;
             text-align: left;
         }
 
         .input-group label {
-            color: #aaa;
-            font-size: 13px;
+            color: #999;
+            font-size: 12px;
             display: block;
-            margin-bottom: 5px;
+            margin-bottom: 4px;
             letter-spacing: 0.5px;
         }
 
         .input-group input {
             width: 100%;
-            padding: 12px 15px;
-            border-radius: 10px;
-            border: 1px solid rgba(255,255,255,0.1);
-            background: rgba(255,255,255,0.05);
+            padding: 11px 14px;
+            border-radius: 8px;
+            border: 1px solid rgba(255,255,255,0.08);
+            background: rgba(255,255,255,0.04);
             color: #fff;
-            font-size: 15px;
+            font-size: 14px;
             outline: none;
             transition: 0.3s;
         }
@@ -138,37 +131,36 @@ LOGIN_PAGE = """
         .input-group input:focus {
             border-color: #6c3bff;
             background: rgba(108, 59, 255, 0.05);
-            box-shadow: 0 0 20px rgba(108, 59, 255, 0.1);
         }
 
         .login-btn {
             width: 100%;
-            padding: 14px;
-            background: linear-gradient(135deg, #6c3bff, #8b5cf6);
+            padding: 13px;
+            background: #6c3bff;
             color: #fff;
             border: none;
-            border-radius: 10px;
-            font-size: 18px;
+            border-radius: 8px;
+            font-size: 16px;
             font-weight: 600;
             cursor: pointer;
             transition: 0.3s;
-            margin-top: 10px;
+            margin-top: 8px;
             letter-spacing: 1px;
         }
 
         .login-btn:hover {
-            transform: scale(1.02);
-            box-shadow: 0 0 30px rgba(108, 59, 255, 0.3);
+            background: #7c4bff;
+            transform: scale(1.01);
         }
 
         .google-btn {
             width: 100%;
-            padding: 12px;
+            padding: 11px;
             background: #fff;
             color: #333;
             border: none;
-            border-radius: 10px;
-            font-size: 16px;
+            border-radius: 8px;
+            font-size: 14px;
             font-weight: 600;
             cursor: pointer;
             transition: 0.3s;
@@ -180,19 +172,19 @@ LOGIN_PAGE = """
         }
 
         .google-btn:hover {
-            transform: scale(1.02);
-            box-shadow: 0 0 20px rgba(255,255,255,0.1);
+            transform: scale(1.01);
+            box-shadow: 0 0 15px rgba(255,255,255,0.05);
         }
 
-        .google-btn img {
-            width: 20px;
-            height: 20px;
+        .google-btn svg {
+            width: 18px;
+            height: 18px;
         }
 
         .or-text {
-            color: #555;
-            font-size: 14px;
-            margin: 15px 0;
+            color: #444;
+            font-size: 13px;
+            margin: 14px 0;
             position: relative;
         }
 
@@ -201,66 +193,57 @@ LOGIN_PAGE = """
             content: '';
             position: absolute;
             top: 50%;
-            width: 30%;
+            width: 35%;
             height: 1px;
-            background: #333;
+            background: #222;
         }
 
         .or-text::before { left: 0; }
         .or-text::after { right: 0; }
 
-        .register-link {
+        .toggle-link {
             color: #6c3bff;
             text-decoration: none;
-            font-size: 14px;
+            font-size: 13px;
             cursor: pointer;
             transition: 0.3s;
         }
 
-        .register-link:hover {
-            color: #a855f7;
+        .toggle-link:hover {
+            color: #8b5bf6;
         }
 
         .error {
             color: #ff4444;
             font-size: 13px;
-            margin: 10px 0;
+            margin: 8px 0;
         }
 
         .register-form {
             display: none;
-            margin-top: 20px;
-            padding-top: 20px;
-            border-top: 1px solid rgba(255,255,255,0.05);
+            margin-top: 18px;
+            padding-top: 18px;
+            border-top: 1px solid rgba(255,255,255,0.04);
         }
 
         .register-form.show {
             display: block;
         }
 
-        .toggle-link {
-            color: #6c3bff;
-            cursor: pointer;
-            font-size: 14px;
-        }
-
-        .toggle-link:hover {
-            color: #a855f7;
-        }
-
         .footer {
-            margin-top: 20px;
-            color: #555;
-            font-size: 12px;
+            margin-top: 18px;
+            color: #333;
+            font-size: 11px;
+            letter-spacing: 0.5px;
         }
     </style>
 </head>
 <body>
     <div class="login-container">
-        <!-- Logo -->
+        <!-- Logo - BADA SA -->
         <img src="https://i.ibb.co/Y41XSXdw/photo-AQADeg5r-G5-DSe-FZ.jpg" alt="Logo" class="logo">
         
-        <div class="title">✦ PREMIUM PANEL ✦</div>
+        <div class="title">PREMIUM PANEL</div>
         <div class="subtitle">Secure Login</div>
 
         {% if error %}
@@ -270,19 +253,19 @@ LOGIN_PAGE = """
         <!-- Login Form -->
         <form method="POST" action="/login" id="loginForm">
             <div class="input-group">
-                <label>📧 Email Address</label>
+                <label>Email Address</label>
                 <input type="email" name="email" placeholder="Enter your email" required>
             </div>
             <div class="input-group">
-                <label>🔒 Password</label>
+                <label>Password</label>
                 <input type="password" name="password" placeholder="Enter your password" required>
             </div>
-            <button type="submit" class="login-btn">✦ LOGIN ✦</button>
+            <button type="submit" class="login-btn">LOGIN</button>
         </form>
 
         <!-- Google Login Button -->
         <button class="google-btn" onclick="alert('Google Login Coming Soon!')">
-            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 48 48">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
                 <path fill="#FFC107" d="M43.611,20.083H42V20H24v8h11.303c-1.649,4.657-6.08,8-11.303,8c-6.627,0-12-5.373-12-12c0-6.627,5.373-12,12-12c3.059,0,5.842,1.154,7.961,3.039l5.657-5.657C34.046,6.053,29.268,4,24,4C12.955,4,4,12.955,4,24c0,11.045,8.955,20,20,20c11.045,0,20-8.955,20-20C44,22.659,43.862,21.35,43.611,20.083z"/>
                 <path fill="#FF3D00" d="M6.306,14.691l6.571,4.819C14.655,15.108,18.961,12,24,12c3.059,0,5.842,1.154,7.961,3.039l5.657-5.657C34.046,6.053,29.268,4,24,4C16.318,4,9.656,8.337,6.306,14.691z"/>
                 <path fill="#4CAF50" d="M24,44c5.166,0,9.86-1.977,13.409-5.192l-6.19-5.238C29.211,35.091,26.715,36,24,36c-5.202,0-9.619-3.317-11.283-7.946l-6.522,5.025C9.505,39.556,16.227,44,24,44z"/>
@@ -293,31 +276,30 @@ LOGIN_PAGE = """
 
         <div class="or-text">or</div>
 
-        <!-- Register Link -->
-        <span class="toggle-link" onclick="toggleRegister()">📝 Create New Account</span>
+        <span class="toggle-link" onclick="toggleRegister()">Create New Account</span>
 
         <!-- Register Form -->
         <div class="register-form" id="registerForm">
             <form method="POST" action="/register">
                 <div class="input-group">
-                    <label>👤 Username</label>
+                    <label>Username</label>
                     <input type="text" name="username" placeholder="Choose username" required>
                 </div>
                 <div class="input-group">
-                    <label>📧 Email</label>
+                    <label>Email</label>
                     <input type="email" name="email" placeholder="Enter your email" required>
                 </div>
                 <div class="input-group">
-                    <label>🔒 Create Password</label>
+                    <label>Create Password</label>
                     <input type="password" name="password" placeholder="Create a password" required>
                 </div>
-                <button type="submit" class="login-btn">✦ REGISTER ✦</button>
+                <button type="submit" class="login-btn">REGISTER</button>
             </form>
             <br>
-            <span class="toggle-link" onclick="toggleRegister()">⬅ Back to Login</span>
+            <span class="toggle-link" onclick="toggleRegister()">Back to Login</span>
         </div>
 
-        <div class="footer">© 2024 Premium Panel • Secure Login</div>
+        <div class="footer">2024 Premium Panel • Secure Login</div>
     </div>
 
     <script>
@@ -350,7 +332,7 @@ def do_login():
         session['username'] = users[email]['username']
         return redirect(url_for('dashboard'))
     
-    return render_template_string(LOGIN_PAGE, error="❌ Invalid email or password!")
+    return render_template_string(LOGIN_PAGE, error="Invalid email or password!")
 
 @app.route('/register', methods=['POST'])
 def do_register():
@@ -361,7 +343,7 @@ def do_register():
     users = load_users()
     
     if email in users:
-        return render_template_string(LOGIN_PAGE, error="❌ Email already registered!")
+        return render_template_string(LOGIN_PAGE, error="Email already registered!")
     
     users[email] = {
         "username": username,
@@ -390,15 +372,14 @@ def dashboard():
             h1 {{ color:#6c3bff; font-size:40px; }}
             .welcome {{ font-size:24px; margin:20px 0; }}
             .logout {{ color:#ff4444; text-decoration:none; font-size:18px; }}
-            .logout:hover {{ text-decoration:underline; }}
         </style>
     </head>
     <body>
         <div class="container">
-            <h1>🔥 WELCOME</h1>
-            <p class="welcome">👋 Hello, {session.get('username')}!</p>
-            <p>📧 {session.get('user')}</p>
-            <a href="/logout" class="logout">🚪 Logout</a>
+            <h1>WELCOME</h1>
+            <p class="welcome">Hello, {session.get('username')}!</p>
+            <p>{session.get('user')}</p>
+            <a href="/logout" class="logout">Logout</a>
         </div>
     </body>
     </html>
